@@ -1,0 +1,5 @@
+version: "0.1.0"
+name: MoBlend_SRE
+description: Sentinel Runtime Environment for the ndx.moblend kit — agentic Mo.Blend template authoring
+hotreload:
+  yaml: full

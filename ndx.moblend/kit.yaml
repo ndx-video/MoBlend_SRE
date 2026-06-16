@@ -1,0 +1,10 @@
+name: moblend
+namespace: ndx
+description: Mo.Blend broker integration — chat-and-canvas kit for PRD 6
+version: 0.1.0
+public: true
+
+metadata:
+  external_links:
+    broker: "http://127.0.0.1:8000"
+    prd: "MoBlend_Studio/specs/PRD 6 - Sentinel Kit UI.md"

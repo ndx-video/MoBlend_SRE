@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "sentinel-harness": {
+      "url": "http://127.0.0.1:8280",
+      "headers": {
+        "Authorization": "Bearer <harness-token-from-.sentinel/config.json>"
+      }
+    },
+    "moblend-broker": {
+      "url": "http://127.0.0.1:8000/mcp/stream",
+      "headers": {
+        "Authorization": "Bearer <broker-token-from-%USERPROFILE%/.moblend/config.json>"
+      }
+    }
+  }
+}
