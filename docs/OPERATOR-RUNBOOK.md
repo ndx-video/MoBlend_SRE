@@ -86,7 +86,40 @@ Find conflicts: `netstat -ano | findstr :8180`
 - [ ] If M5b touched `MoBlend_Studio/engine/` (MCP tools), commit **both** repos or note cross-repo dependency
 - [ ] Then start **M5c** (skills pack) — does not require broker for scaffolding
 
+## Agent harnesses (Cursor, Grok, OpenCode)
+
+Token sources (same for all harnesses):
+
+| Token | Source |
+|-------|--------|
+| Harness MCP | `.sentinel/config.json` → `api.tokens[0]` |
+| Broker MCP | `%USERPROFILE%\.moblend\config.json` → `apiToken` |
+
+### Cursor + Grok Builder
+
+```powershell
+Copy-Item .cursor\mcp.json.example .cursor\mcp.json
+# Edit .cursor/mcp.json — replace <harness-token-...> and <broker-token-...>
+```
+
+Grok loads project `.cursor/mcp.json` automatically (`compat.cursor.mcps`). Cursor uses the same file. Keep `url` on harness MCP in sync with `--mcp-listen` (default here: `8280`).
+
+Scoped rules: `.cursor/rules/*.mdc` (Cursor), `.grok/rules/*.md` + `.claude/rules/*.md` (Grok), nested `ndx.moblend/AGENTS.md` / `.progress/AGENTS.md`.
+
+### OpenCode
+
+Committed [`opencode.json`](../opencode.json) ships MCP **disabled** (no tokens in git). To enable:
+
+```powershell
+# Merge MCP headers from opencode.json.example into opencode.json, or copy the mcp block
+# Set enabled: true on both servers; paste bearer tokens
+opencode run "harness_health via sentinel-harness MCP"
+```
+
+OpenCode also reads root `AGENTS.md`, `.claude/skills/`, and `instructions` globs (`.claude/rules/*.md`).
+
 ## What not to commit
 
 - `.sentinel/vault.db`, `state.db`, `harness.env` (passphrase)
-- `.cursor/mcp.json` if it contains production bearer tokens — use `.cursor/mcp.json.example` pattern (optional follow-up)
+- `.cursor/mcp.json` with production bearer tokens — use `.cursor/mcp.json.example`
+- `opencode.json` with real tokens if you prefer a local-only override — keep committed file at `enabled: false`

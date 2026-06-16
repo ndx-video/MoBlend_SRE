@@ -1,0 +1,20 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "shell": "pwsh",
+  "skills": {
+    "paths": [".claude/skills"]
+  },
+  "instructions": [".claude/rules/*.md"],
+  "mcp": {
+    "sentinel-harness": {
+      "type": "remote",
+      "url": "http://127.0.0.1:8280",
+      "enabled": false
+    },
+    "moblend-broker": {
+      "type": "remote",
+      "url": "http://127.0.0.1:8000/mcp/stream",
+      "enabled": false
+    }
+  }
+}

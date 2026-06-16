@@ -121,7 +121,7 @@ Need to mutate .mo.blend template state for an end user?
 
 ## Related docs
 
-- [AGENTS.md](../AGENTS.md) — dual MCP planes, architecture rules
+- [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md) — dual MCP planes, architecture rules
 - [ndx.moblend.kit.md](ndx.moblend.kit.md) — M5 slices
 - [PRD 3 — Broker](../../MoBlend_Studio/specs/PRD%203%20-%20Broker%20(MCP%20%26%20API%20Server).md)
 - [PRD 6 — Sentinel Kit UI](../../MoBlend_Studio/specs/PRD%206%20-%20Sentinel%20Kit%20UI.md)

@@ -1,0 +1,7 @@
+---
+description: ndx.moblend kit authoring rules
+globs: ndx.moblend/**
+alwaysApply: false
+---
+
+Read and follow [ndx.moblend/AGENTS.md](../../ndx.moblend/AGENTS.md) before editing files under `ndx.moblend/`.

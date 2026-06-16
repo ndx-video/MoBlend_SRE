@@ -9,98 +9,36 @@ description: >
 
 # Sentinel Harness MCP
 
-## Start harness
+Harness plane only. Startup and auth: [docs/OPERATOR-RUNBOOK.md](../../../docs/OPERATOR-RUNBOOK.md).
 
-```powershell
-cd E:\_CODE\MoBlend_SRE
-$env:SENTINEL_VAULT_PASSPHRASE = "<from .sentinel/harness.env>"
-..\sentinel\snprod.exe harness start -p . --mcp --mcp-listen 8280
-# Daemon: add -d
-```
+| Service | This project |
+|---------|--------------|
+| Harness API | `:8080` |
+| Harness MCP | **`:8280`** (`--mcp-listen 8280`) |
 
-| Service | Default | This project |
-|---------|---------|--------------|
-| Harness API | `:8080` | `.sentinel/config.json` → `api.port` |
-| Harness MCP | API+100 → `:8180` | **`:8280`** (`--mcp-listen 8280`) |
+Cursor config: copy `.cursor/mcp.json.example` → `.cursor/mcp.json`. **snprod** requires bearer on REST and MCP; **sndev** with `debug_mode: true` does not.
 
-If 8180 is busy, the harness exits unless you pass `--mcp-listen`. Sync Cursor config to the printed port.
-
-## Cursor MCP config
-
-Copy `.cursor/mcp.json.example` → `.cursor/mcp.json` (gitignored). Fill tokens:
-
-- Harness: `.sentinel/config.json` → `api.tokens[0]`
-- Broker: `%USERPROFILE%\.moblend\config.json` → `apiToken`
-
-```json
-{
-  "mcpServers": {
-    "sentinel-harness": {
-      "url": "http://127.0.0.1:8280",
-      "headers": { "Authorization": "Bearer <harness-token>" }
-    },
-    "moblend-broker": {
-      "url": "http://127.0.0.1:8000/mcp/stream",
-      "headers": { "Authorization": "Bearer <broker-token>" }
-    }
-  }
-}
-```
-
-**sndev** with `debug_mode: true` — no bearer on harness MCP. **snprod** requires bearer always.
-
-## Tool catalog (common)
+## Tool catalog
 
 | Tool | Use |
 |------|-----|
-| `harness_health` | Uptime, kits loaded, component status |
-| `source_read` | Read file under SRE root (e.g. `ndx.moblend/fl/health.lua`) |
+| `harness_health` | Uptime, kits loaded |
+| `source_read` | Read SRE file |
 | `scaffold_create` | New flow, connector, module, page |
-| `kit_reload` / `harness_reload_sre` | Pick up scaffold or file edits |
-| `flows_list` / `flow_get` | Discover `ndx-moblend:*` flows |
-| `flow_run` | Queue manual execution |
-| `execution_get` | Poll until `completed` |
-| `kits_list` / `kit_get` | Kit manifest |
+| `kit_reload` / `harness_reload_sre` | Pick up edits |
+| `flows_list` / `flow_run` / `execution_get` | Run `ndx-moblend:*` flows |
 | `secrets_list` | Vault secret **names** only |
 
 After `scaffold_create`, always `kit_reload` before `flow_run`.
 
-## Typical agent sequence
+## Typical sequence
 
-1. `harness_health` — confirm kit registered
-2. `source_read` — inspect existing flow or connector
-3. `scaffold_create` — new `fl/my-flow.lua` under `ndx.moblend`
-4. `kit_reload`
-5. Edit file locally; add skill twin `.md`
-6. `kit_reload` again
-7. `flow_run` → `execution_get` until done
+1. `harness_health` → 2. `source_read` → 3. `scaffold_create` → 4. `kit_reload` → 5. edit + skill twin → 6. `kit_reload` → 7. `flow_run` → `execution_get`
 
-## REST parity (when MCP unavailable)
-
-```powershell
-$token = (Get-Content .sentinel\config.json | ConvertFrom-Json).api.tokens[0]
-$h = @{ Authorization = "Bearer $token" }
-Invoke-RestMethod http://127.0.0.1:8080/hl -Headers $h
-Invoke-RestMethod http://127.0.0.1:8080/hl/kt -Headers $h
-```
-
-Flow run: `POST /fl/ndx-moblend:health/run` with Bearer header.
-
-## Verify stack
+## Verify
 
 ```powershell
 .\scripts\verify-kit.ps1
 ```
 
-Checks broker, harness, kit listing, key flows, MCP initialize on `:8280`.
-
-## Security
-
-- MCP with snprod = full SRE control (run flows, scaffold files, disable kits)
-- `secrets_list` never returns values — use `snprod sre secret set` CLI
-- Do not commit `.cursor/mcp.json` with real tokens
-
-## Related
-
-- [docs/OPERATOR-RUNBOOK.md](../../../docs/OPERATOR-RUNBOOK.md)
-- [sentinel/docs/18-MCP-AGENT-INTEGRATION.md](../../../../sentinel/docs/18-MCP-AGENT-INTEGRATION.md)
+Full tool reference: [sentinel/docs/18-MCP-AGENT-INTEGRATION.md](../../../../sentinel/docs/18-MCP-AGENT-INTEGRATION.md).

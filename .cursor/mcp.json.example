@@ -1,4 +1,5 @@
 {
+  "_comment": "Copy to .cursor/mcp.json (gitignored). Grok Builder imports this file via compat.cursor.mcps.",
   "mcpServers": {
     "sentinel-harness": {
       "url": "http://127.0.0.1:8280",

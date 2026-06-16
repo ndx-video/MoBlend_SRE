@@ -1,0 +1,7 @@
+---
+description: Progress log append-only rules
+globs: .progress/**
+alwaysApply: false
+---
+
+Read and follow [.progress/AGENTS.md](../../.progress/AGENTS.md) before editing files under `.progress/`.
